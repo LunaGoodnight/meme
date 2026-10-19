@@ -23,6 +23,9 @@ interface UploadItem {
   error?: string;
 }
 
+const isMp4 = (file: File) =>
+  file.type === "video/mp4" || (!file.type && /\.mp4$/i.test(file.name));
+
 const MAX_BATCH_SIZE = 20;
 const UPLOAD_CONCURRENCY = 3;
 // Formats the API stores, with the file extension used for each
@@ -61,14 +64,14 @@ export const MemeUploader = ({
 
       for (const file of files) {
         // Validate file type
-        if (!file.type.startsWith("image/")) {
-          errors.push(`${file.name}: Only image files are allowed`);
+        if (!file.type.startsWith("image/") && !isMp4(file)) {
+          errors.push(`${file.name}: Only images and MP4 videos are allowed`);
           continue;
         }
 
         // Validate file size (10MB)
         if (file.size > 10 * 1024 * 1024) {
-          errors.push(`${file.name}: Image size cannot exceed 10MB`);
+          errors.push(`${file.name}: File size cannot exceed 10MB`);
           continue;
         }
 
@@ -90,7 +93,7 @@ export const MemeUploader = ({
 
       if (skipped > 0) {
         errors.push(
-          `You can upload up to ${MAX_BATCH_SIZE} images at a time (${skipped} skipped)`,
+          `You can upload up to ${MAX_BATCH_SIZE} files at a time (${skipped} skipped)`,
         );
       }
 
@@ -115,7 +118,7 @@ export const MemeUploader = ({
       const files: File[] = [];
       for (let i = 0; i < clipboardItems.length; i++) {
         const item = clipboardItems[i];
-        if (item.type.indexOf("image") !== -1) {
+        if (item.type.startsWith("image/") || item.type === "video/mp4") {
           const file = item.getAsFile();
           if (file) {
             files.push(file);
@@ -249,11 +252,13 @@ export const MemeUploader = ({
           : { fileType: "image/webp" }),
       };
 
-      const compressedFile = await imageCompression(file, options).catch(() => {
-        throw new Error(
-          `Could not process this image. Your browser may not support the ${file.type} format.`,
-        );
-      });
+      const compressedFile = isMp4(file)
+        ? new File([file], file.name, { type: "video/mp4" })
+        : await imageCompression(file, options).catch(() => {
+            throw new Error(
+              `Could not process this image. Your browser may not support the ${file.type} format.`,
+            );
+          });
       console.log(
         "compressedFile instanceof Blob",
         compressedFile instanceof Blob,
@@ -287,7 +292,7 @@ export const MemeUploader = ({
   const handleUpload = async () => {
     const queue = items;
     if (queue.length === 0) {
-      const errorMsg = "Please select an image file";
+      const errorMsg = "Please select an image or MP4 file";
       alert(errorMsg);
       onUploadError?.(errorMsg);
       return;
@@ -371,7 +376,7 @@ export const MemeUploader = ({
       {dragActive && (
         <div className="fixed inset-0 z-50 flex items-center justify-center border-4 border-dashed border-blue-500 bg-blue-500/20 pointer-events-none">
           <p className="rounded-lg bg-white px-6 py-3 text-lg font-semibold text-blue-600 shadow-md">
-            Drop images anywhere to add them
+            Drop images or MP4 videos anywhere to add them
           </p>
         </div>
       )}
@@ -387,7 +392,7 @@ export const MemeUploader = ({
         >
           <input
             type="file"
-            accept="image/*"
+            accept="image/*,video/mp4,.mp4"
             multiple
             disabled={isUploading}
             onChange={handleFileInputChange}
@@ -415,8 +420,8 @@ export const MemeUploader = ({
             </div>
             <div className="text-xs text-gray-500 space-y-1">
               <div>
-                Any image type up to 10MB each, up to {MAX_BATCH_SIZE} images at
-                a time
+                Images or MP4 videos up to 10MB each, up to {MAX_BATCH_SIZE}{" "}
+                files at a time
               </div>
               <div className="flex items-center justify-center space-x-1">
                 <span>Or press</span>
@@ -451,11 +456,23 @@ export const MemeUploader = ({
               {items.map((item) => (
                 <li key={item.id} className="flex items-start gap-3">
                   <div className="relative shrink-0">
-                    <img
-                      src={item.previewUrl}
-                      alt="Preview"
-                      className="w-16 h-16 object-cover rounded-lg"
-                    />
+                    <>
+                      {isMp4(item.file) ? (
+                        <video
+                          src={item.previewUrl}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="w-16 h-16 object-cover rounded-lg"
+                        />
+                      ) : (
+                        <img
+                          src={item.previewUrl}
+                          alt="Preview"
+                          className="w-16 h-16 object-cover rounded-lg"
+                        />
+                      )}
+                    </>
                     {item.status === "uploading" && (
                       <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-black/40">
                         <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>

@@ -1,3 +1,4 @@
+import { isVideoUrl } from "@/app/meme";
 import { Metadata } from "next";
 import { ImageView } from "@/app/[slug]/ImageView";
 
@@ -19,14 +20,16 @@ export async function generateMetadata({
     openGraph: {
       title: posts?.title || "Meme",
       description: posts?.description || "Check out this meme!",
-      images: [imageUrl],
+      ...(isVideoUrl(imageUrl || "")
+        ? { videos: [{ url: imageUrl, type: "video/mp4" }] }
+        : { images: [imageUrl] }),
       type: "website",
     },
     twitter: {
-      card: "summary_large_image",
+      card: isVideoUrl(imageUrl || "") ? "summary" : "summary_large_image",
       title: posts?.title || "Meme",
       description: posts?.description || "Check out this meme!",
-      images: [imageUrl],
+      ...(isVideoUrl(imageUrl || "") ? {} : { images: [imageUrl] }),
     },
   };
 }
@@ -40,8 +43,8 @@ export default async function Page({
 
   const data = await fetch(`https://api.meme.vividcats.org/api/memes/${slug}`);
   const posts = await data.json();
-  console.log(slug)
-  if (slug.includes(".") && posts) {
+  console.log(slug);
+  if (slug.includes(".") && posts && !isVideoUrl(posts.imageUrl)) {
     return (
       <div className="flex justify-center items-center min-h-screen p-4">
         <img
