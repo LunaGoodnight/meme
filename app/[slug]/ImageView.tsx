@@ -1,10 +1,19 @@
 "use client";
 
 import { Meme, isVideoUrl } from "@/app/meme";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-export const ImageView = ({ posts }: { posts: Meme }) => {
+export const ImageView = ({
+  posts,
+  prevId,
+  nextId,
+}: {
+  posts: Meme;
+  prevId: number | null;
+  nextId: number | null;
+}) => {
   const router = useRouter();
   const [copied, setCopied] = useState(false);
 
@@ -17,6 +26,35 @@ export const ImageView = ({ posts }: { posts: Meme }) => {
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (event.key === "ArrowLeft" && prevId != null) {
+        event.preventDefault();
+        router.push(`/${prevId}`);
+      } else if (event.key === "ArrowRight" && nextId != null) {
+        event.preventDefault();
+        router.push(`/${nextId}`);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [nextId, prevId, router]);
+
+  const navButtonClass =
+    "flex-1 min-h-12 p-4 text-center bg-indigo-500 text-amber-50 hover:bg-indigo-600";
+
   return (
     <div className="flex flex-col p-4 gap-6">
       <div>
@@ -40,6 +78,43 @@ export const ImageView = ({ posts }: { posts: Meme }) => {
           <img className="w-full lg:w-2/5 md:3/4" src={posts.imageUrl} alt="" />
         )}
       </div>
+      <nav
+        aria-label="上一張與下一張"
+        className="flex justify-center gap-3 w-full lg:w-2/5 md:w-3/4 mx-auto"
+      >
+        {prevId != null ? (
+          <Link
+            href={`/${prevId}`}
+            rel="prev"
+            className={navButtonClass}
+          >
+            ← 上一張
+          </Link>
+        ) : (
+          <span
+            className={`${navButtonClass} opacity-40 pointer-events-none`}
+            aria-disabled="true"
+          >
+            ← 上一張
+          </span>
+        )}
+        {nextId != null ? (
+          <Link
+            href={`/${nextId}`}
+            rel="next"
+            className={navButtonClass}
+          >
+            下一張 →
+          </Link>
+        ) : (
+          <span
+            className={`${navButtonClass} opacity-40 pointer-events-none`}
+            aria-disabled="true"
+          >
+            下一張 →
+          </span>
+        )}
+      </nav>
       <div className="flex justify-center">
         <button
           onClick={onCopyImageUrl}

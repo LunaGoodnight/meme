@@ -1,4 +1,4 @@
-import { isVideoUrl } from "@/app/meme";
+import { getAdjacentMemeIds, isVideoUrl } from "@/app/meme";
 import { Metadata } from "next";
 import { ImageView } from "@/app/[slug]/ImageView";
 
@@ -56,7 +56,13 @@ export default async function Page({
     );
   }
   if (posts) {
-    return <ImageView posts={posts} />;
+    const id = Number(slug);
+    const adjacent = Number.isInteger(id)
+      ? await getAdjacentMemeIds(id)
+      : { prevId: null, nextId: null };
+    return (
+      <ImageView posts={posts} prevId={adjacent.prevId} nextId={adjacent.nextId} />
+    );
   }
   return <div>No such image</div>;
 }

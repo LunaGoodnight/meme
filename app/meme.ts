@@ -32,6 +32,51 @@ export interface PaginatedResponse {
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || "https://api.meme.vividcats.org/api";
 
+
+export interface AdjacentMemes {
+  prevId: number | null;
+  nextId: number | null;
+}
+
+const MEME_LIST_PAGE_SIZE = 50;
+
+async function fetchMemesPage(page: number): Promise<PaginatedResponse> {
+  const response = await fetch(
+    `${API_BASE_URL}/memes?page=${page}&pageSize=${MEME_LIST_PAGE_SIZE}`,
+    { next: { revalidate: 60 } },
+  );
+  if (!response.ok) {
+    throw new Error(`HTTP error! status: ${response.status}`);
+  }
+  return response.json();
+}
+
+/** Neighbors in the same order as the homepage gallery (newest / createdAt desc).
+ *  prevId is the previous item in that list (newer); nextId is the next (older). */
+export async function getAdjacentMemeIds(
+  id: number,
+): Promise<AdjacentMemes> {
+  const first = await fetchMemesPage(1);
+  const pages = [first];
+  if (first.totalPages > 1) {
+    const rest = await Promise.all(
+      Array.from({ length: first.totalPages - 1 }, (_, i) =>
+        fetchMemesPage(i + 2),
+      ),
+    );
+    pages.push(...rest);
+  }
+  const ids = pages.flatMap((page) => page.data.map((meme) => meme.id));
+  const index = ids.indexOf(id);
+  if (index === -1) {
+    return { prevId: null, nextId: null };
+  }
+  return {
+    prevId: index > 0 ? ids[index - 1] : null,
+    nextId: index < ids.length - 1 ? ids[index + 1] : null,
+  };
+}
+
 export class MemeService {
   static async uploadMeme(
     imageFile: File,
