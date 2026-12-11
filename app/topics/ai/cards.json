@@ -1,0 +1,1602 @@
+[
+  [
+    "Machine learning",
+    "A model learns patterns from examples."
+  ],
+  [
+    "Features",
+    "A feature describes one aspect of an example."
+  ],
+  [
+    "Labels",
+    "A label supplies the target answer for a training example."
+  ],
+  [
+    "Supervised learning",
+    "Supervised learning uses examples paired with target answers."
+  ],
+  [
+    "Regression",
+    "Regression predicts a numerical value, such as weight."
+  ],
+  [
+    "Classification",
+    "Classification predicts which category an input belongs to."
+  ],
+  [
+    "Training",
+    "Training adjusts model parameters using examples."
+  ],
+  [
+    "Inference",
+    "Inference uses a trained model to make a prediction."
+  ],
+  [
+    "Test set",
+    "A held-out test set estimates performance on previously unseen examples."
+  ],
+  [
+    "Generalization",
+    "Generalization is the ability to perform well on new examples."
+  ],
+  [
+    "Overfitting",
+    "Overfitting happens when a model learns details that fail to generalize."
+  ],
+  [
+    "Data augmentation",
+    "Data augmentation creates varied training examples using suitable transformations."
+  ],
+  [
+    "Imbalanced data",
+    "An imbalanced dataset contains unequal numbers of examples from different classes."
+  ],
+  [
+    "Neural networks",
+    "A neural network transforms inputs through linked layers of computations."
+  ],
+  [
+    "Weights",
+    "Weights are learned numbers that control how a model combines signals."
+  ],
+  [
+    "Loss",
+    "A loss measures how far a prediction is from its training target."
+  ],
+  [
+    "Gradient descent",
+    "Gradient descent adjusts parameters in a direction that locally reduces loss."
+  ],
+  [
+    "Learning rate",
+    "The learning rate sets the scale of a parameter update."
+  ],
+  [
+    "Epoch",
+    "An epoch is one pass through the training dataset."
+  ],
+  [
+    "Mini-batch",
+    "A mini-batch is a subset of examples used together for a training computation."
+  ],
+  [
+    "Early stopping",
+    "Early stopping uses validation performance to decide when to stop training."
+  ],
+  [
+    "Transfer learning",
+    "Transfer learning reuses a model trained on another task or dataset."
+  ],
+  [
+    "Fine-tuning",
+    "Fine-tuning further trains an existing model on selected examples."
+  ],
+  [
+    "Tokens",
+    "Tokens are the units used to represent input and output text."
+  ],
+  [
+    "Embeddings",
+    "An embedding represents an item as a vector of numbers."
+  ],
+  [
+    "Semantic search",
+    "Semantic search uses meaning to find related results."
+  ],
+  [
+    "Context window",
+    "The context window limits how many tokens a model can process together."
+  ],
+  [
+    "Next-token prediction",
+    "A language model predicts which tokens may follow the current context."
+  ],
+  [
+    "Sampling",
+    "Sampling chooses an output from a probability distribution."
+  ],
+  [
+    "Temperature",
+    "Temperature adjusts how concentrated a model's sampling probabilities are."
+  ],
+  [
+    "Attention",
+    "Attention lets a model combine information from relevant input positions."
+  ],
+  [
+    "Positional information",
+    "Positional information helps a model distinguish the order of tokens."
+  ],
+  [
+    "Pretraining",
+    "Pretraining learns broad patterns before a model is adapted to a task."
+  ],
+  [
+    "Prompting",
+    "A prompt provides instructions, context, or examples to guide a model."
+  ],
+  [
+    "Few-shot prompting",
+    "Few-shot prompting puts a small number of examples in the prompt."
+  ],
+  [
+    "Retrieval-augmented generation",
+    "Retrieval-augmented generation gives a model retrieved material to use when answering."
+  ],
+  [
+    "Tool use",
+    "Tool use lets a model request an external operation, such as a calculation."
+  ],
+  [
+    "AI agents",
+    "An AI agent can select actions based on its goal and observations."
+  ],
+  [
+    "Hallucinations",
+    "A hallucination is an output that sounds plausible but is unsupported or false."
+  ],
+  [
+    "Diffusion models",
+    "Diffusion models learn to reverse a noising process to generate samples."
+  ],
+  [
+    "Object detection",
+    "Object detection identifies objects and locates them within an image."
+  ],
+  [
+    "Image segmentation",
+    "Image segmentation assigns labels to regions or pixels."
+  ],
+  [
+    "Speech recognition",
+    "Speech recognition converts spoken audio into text."
+  ],
+  [
+    "Reinforcement learning",
+    "Reinforcement learning uses rewards from interactions to improve action choices."
+  ],
+  [
+    "Precision",
+    "Precision measures how many predicted positives are actually positive."
+  ],
+  [
+    "Recall",
+    "Recall measures how many actual positives were found."
+  ],
+  [
+    "Distribution shift",
+    "Distribution shift occurs when deployment data differ from training data."
+  ],
+  [
+    "Decision trees",
+    "A decision tree follows a sequence of splits to make a prediction."
+  ],
+  [
+    "Nearest neighbors",
+    "Nearest-neighbor methods use nearby examples to inform a prediction."
+  ],
+  [
+    "Linear models",
+    "A linear model combines weighted input features with a bias."
+  ],
+  [
+    "Baselines",
+    "A baseline provides a reference for comparing model performance."
+  ],
+  [
+    "Underfitting",
+    "Underfitting happens when a model misses important patterns even in its training data."
+  ],
+  [
+    "Regularization",
+    "Regularization discourages solutions that may fit training data too closely."
+  ],
+  [
+    "Dropout",
+    "Dropout randomly disables some activations during training."
+  ],
+  [
+    "Validation sets",
+    "A validation set helps compare models or settings during development."
+  ],
+  [
+    "Cross-validation",
+    "Cross-validation repeats evaluation across different held-out folds."
+  ],
+  [
+    "Hyperparameters",
+    "Hyperparameters are settings chosen outside the model's learned parameters."
+  ],
+  [
+    "Random seeds",
+    "A random seed sets the starting state of a pseudorandom generator."
+  ],
+  [
+    "Checkpoints",
+    "A checkpoint saves model state at a point during training."
+  ],
+  [
+    "Backpropagation",
+    "Backpropagation computes gradients by working backward through a network."
+  ],
+  [
+    "Activation functions",
+    "Activation functions can introduce nonlinearity into a neural network."
+  ],
+  [
+    "Convolution",
+    "Convolution applies a shared filter across different input positions."
+  ],
+  [
+    "Image patches",
+    "A vision model can split an image into small patches."
+  ],
+  [
+    "Pooling",
+    "Pooling summarizes values across a region."
+  ],
+  [
+    "Autoencoders",
+    "An autoencoder learns to reconstruct its input through an internal representation."
+  ],
+  [
+    "Latent space",
+    "A latent space represents inputs through learned internal coordinates."
+  ],
+  [
+    "Distillation",
+    "Distillation trains a student model using signals from a teacher model."
+  ],
+  [
+    "Quantization",
+    "Quantization represents model values using fewer possible numerical levels."
+  ],
+  [
+    "Pruning",
+    "Pruning removes selected model components to reduce size or computation."
+  ],
+  [
+    "On-device AI",
+    "On-device AI runs a model directly on local hardware."
+  ],
+  [
+    "Latency",
+    "Latency measures how long a request takes."
+  ],
+  [
+    "Throughput",
+    "Throughput measures how much work is completed per unit of time."
+  ],
+  [
+    "Batch inference",
+    "Batch inference processes multiple inputs together."
+  ],
+  [
+    "Model cards",
+    "A model card documents a model's intended use, evaluation, and limitations."
+  ],
+  [
+    "Human review",
+    "Human review brings a person into an AI-assisted decision."
+  ],
+  [
+    "Abstention",
+    "Abstention lets a model withhold a prediction under specified conditions."
+  ],
+  [
+    "False positives",
+    "A false positive is a negative example incorrectly predicted as positive."
+  ],
+  [
+    "False negatives",
+    "A false negative is a positive example incorrectly predicted as negative."
+  ],
+  [
+    "Accuracy",
+    "Accuracy is the fraction of evaluated predictions that are correct."
+  ],
+  [
+    "Decision thresholds",
+    "A decision threshold turns a score into a discrete choice."
+  ],
+  [
+    "Calibration",
+    "A calibrated probability agrees with observed frequencies over many predictions."
+  ],
+  [
+    "Class confusion",
+    "Class confusion describes which categories a model tends to mix up."
+  ],
+  [
+    "Grounding",
+    "Grounding connects an output to supporting evidence or context."
+  ],
+  [
+    "Chunking",
+    "Chunking splits material into smaller pieces for processing or retrieval."
+  ],
+  [
+    "Reranking",
+    "Reranking reorders candidates using an additional relevance estimate."
+  ],
+  [
+    "Vector search",
+    "Vector search finds items with nearby vector representations."
+  ],
+  [
+    "Keyword search",
+    "Keyword search retrieves items using matching terms."
+  ],
+  [
+    "Structured output",
+    "Structured output follows a specified format or schema."
+  ],
+  [
+    "Optical character recognition",
+    "Optical character recognition reads text from an image."
+  ],
+  [
+    "Text-to-speech",
+    "Text-to-speech synthesizes spoken audio from text."
+  ],
+  [
+    "Text-to-image",
+    "Text-to-image generation creates an image from a text description."
+  ],
+  [
+    "Image captioning",
+    "Image captioning produces a textual description of an image."
+  ],
+  [
+    "Segmentation masks",
+    "A segmentation mask identifies which pixels belong to a region."
+  ],
+  [
+    "Active learning",
+    "Active learning selects informative examples to send for labeling."
+  ],
+  [
+    "Self-supervised learning",
+    "Self-supervised learning builds training targets from the data itself."
+  ],
+  [
+    "Federated learning",
+    "Federated learning combines updates from participants while keeping raw data local."
+  ],
+  [
+    "Clustering",
+    "Clustering groups examples according to similarity or structure."
+  ],
+  [
+    "Data leakage",
+    "Data leakage lets information unavailable at prediction time influence model development."
+  ],
+  [
+    "Multimodal AI",
+    "Multimodal AI works with more than one kind of input or output."
+  ],
+  [
+    "Model evaluation",
+    "Model evaluation measures how well a model meets defined criteria."
+  ],
+  [
+    "RAG vs. fine-tuning",
+    "Retrieval-augmented generation (RAG) supplies sources at answer time. Fine-tuning changes model weights during training."
+  ],
+  [
+    "GraphRAG",
+    "GraphRAG can use links between people, places, and events to find evidence across documents."
+  ],
+  [
+    "Agentic RAG",
+    "In agentic RAG, the system can choose its next search after reading the first result."
+  ],
+  [
+    "Hybrid search",
+    "Hybrid search combines keyword matches with matches in meaning."
+  ],
+  [
+    "Query rewriting",
+    "A search system can restate a vague follow-up as a standalone question."
+  ],
+  [
+    "Multi-query retrieval",
+    "Searching several versions of a question can uncover evidence a single wording misses."
+  ],
+  [
+    "Multi-hop retrieval",
+    "Some answers need evidence from one source to find the next."
+  ],
+  [
+    "Metadata filters",
+    "A metadata filter narrows a search using fields such as date or language."
+  ],
+  [
+    "Top-k retrieval",
+    "The retriever passes along a chosen number of its highest-ranked results."
+  ],
+  [
+    "Reciprocal rank fusion",
+    "Reciprocal rank fusion combines result lists using each item's rank in each list."
+  ],
+  [
+    "Vector databases",
+    "A vector database stores embeddings and retrieves items whose vectors are close to a query."
+  ],
+  [
+    "Cosine similarity",
+    "Cosine similarity measures how closely two vectors point in the same direction."
+  ],
+  [
+    "Approximate nearest neighbors",
+    "Approximate search trades some accuracy for a faster way to find nearby vectors."
+  ],
+  [
+    "Chunk overlap",
+    "Neighboring text chunks can share a few lines so a sentence keeps its context."
+  ],
+  [
+    "Contextual retrieval",
+    "A short note about the source can make a passage easier to retrieve later."
+  ],
+  [
+    "Parent-document retrieval",
+    "A search can match a small passage and return the larger section around it."
+  ],
+  [
+    "Late interaction",
+    "A retriever can match individual query tokens to document tokens before combining the scores."
+  ],
+  [
+    "Citation checking",
+    "A useful citation points to evidence that actually supports the claim."
+  ],
+  [
+    "Retrieval recall at k",
+    "Recall at k measures how much relevant material appears in the first k results."
+  ],
+  [
+    "Answer faithfulness",
+    "A faithful answer makes claims that its supplied evidence supports."
+  ],
+  [
+    "MCP",
+    "The Model Context Protocol gives AI apps a common way to connect to tools and data."
+  ],
+  [
+    "A2A",
+    "The Agent2Agent protocol lets separate agents exchange tasks and results."
+  ],
+  [
+    "Agent skills",
+    "An agent skill packages instructions and resources for a repeatable task."
+  ],
+  [
+    "Agent harness",
+    "An agent harness runs the loop around a model and manages tools and task state."
+  ],
+  [
+    "Context engineering",
+    "Context engineering selects what information a model sees for the task at hand."
+  ],
+  [
+    "Context compaction",
+    "Compaction summarizes earlier work to free space for what comes next."
+  ],
+  [
+    "Progressive disclosure",
+    "An agent can read a short description first and load detailed instructions when needed."
+  ],
+  [
+    "Persistent memory",
+    "An assistant can save information outside the chat and retrieve it in a later session."
+  ],
+  [
+    "Agent handoffs",
+    "A handoff transfers responsibility for a task to another agent."
+  ],
+  [
+    "Tool schemas",
+    "A tool schema describes the fields a tool accepts and the types it expects."
+  ],
+  [
+    "Tool discovery",
+    "A system can look up relevant tools when a new task arrives."
+  ],
+  [
+    "Agent traces",
+    "A trace records the steps and tool calls behind an agent's result."
+  ],
+  [
+    "Prompt chaining",
+    "A prompt chain passes one step's output to the next step as input."
+  ],
+  [
+    "Workflow routing",
+    "A router sends a request down a path suited to its needs."
+  ],
+  [
+    "Parallel workflows",
+    "Independent parts of one task can run at the same time."
+  ],
+  [
+    "Evaluator-optimizer loops",
+    "One step critiques a draft and another uses the feedback to revise it."
+  ],
+  [
+    "Agent sandboxes",
+    "A sandbox gives an agent an isolated place to run or test a task."
+  ],
+  [
+    "Computer-use agents",
+    "A computer-use agent can operate an interface by observing the screen and taking actions."
+  ],
+  [
+    "Deep research",
+    "A research agent can search, compare sources, and assemble a cited report over several steps."
+  ],
+  [
+    "Vibe coding",
+    "Vibe coding informally describes steering AI-written software through prompts and trying the result."
+  ],
+  [
+    "Reasoning models",
+    "A reasoning model can spend extra computation on intermediate steps before answering."
+  ],
+  [
+    "Reasoning tokens",
+    "Some models use intermediate tokens to work on a problem before producing the visible answer."
+  ],
+  [
+    "Test-time compute",
+    "A system can spend more computation on a difficult request when it is answered."
+  ],
+  [
+    "Thinking budgets",
+    "A thinking budget limits the computation a model can spend working through a request."
+  ],
+  [
+    "Self-consistency",
+    "Sampling several solution paths and counting their final answers can help choose an answer."
+  ],
+  [
+    "Best-of-N sampling",
+    "Generate several candidates, score them, and keep the highest-scoring one."
+  ],
+  [
+    "Verifiers",
+    "A verifier checks whether a proposed solution meets a test."
+  ],
+  [
+    "Process supervision",
+    "Process supervision gives feedback on intermediate steps in a solution."
+  ],
+  [
+    "Outcome supervision",
+    "Outcome supervision scores the final result of an attempt."
+  ],
+  [
+    "RLVR",
+    "Reinforcement learning with verifiable rewards trains from outcomes that a checker can score."
+  ],
+  [
+    "RLHF",
+    "Reinforcement learning from human feedback uses people's judgments to shape model behavior."
+  ],
+  [
+    "Reward models",
+    "A reward model learns to score candidate answers from examples of preferences."
+  ],
+  [
+    "DPO",
+    "Direct preference optimization trains on pairs of preferred and less-preferred responses."
+  ],
+  [
+    "GRPO",
+    "Group Relative Policy Optimization compares rewards among answers to the same prompt during training."
+  ],
+  [
+    "Reward hacking",
+    "A model can learn a shortcut that earns points without achieving the intended goal."
+  ],
+  [
+    "Instruction tuning",
+    "Instruction tuning trains a model on examples of instructions paired with useful responses."
+  ],
+  [
+    "Post-training",
+    "Post-training adapts a pretrained model for behaviors such as following instructions."
+  ],
+  [
+    "LoRA",
+    "Low-rank adaptation learns small weight updates while the original model weights stay fixed."
+  ],
+  [
+    "QLoRA",
+    "QLoRA trains small adapters on top of a frozen, four-bit base model."
+  ],
+  [
+    "Synthetic data",
+    "Synthetic training examples are generated or simulated rather than collected directly from the world."
+  ],
+  [
+    "Foundation models",
+    "A foundation model can be adapted to many downstream tasks after broad training."
+  ],
+  [
+    "Open weights",
+    "Open-weight models make trained parameters available under the publisher's license."
+  ],
+  [
+    "Mixture of experts",
+    "In a sparse mixture-of-experts layer, a router sends each token to selected expert networks."
+  ],
+  [
+    "Active parameters",
+    "A sparse model may use only part of its total parameter count for each token."
+  ],
+  [
+    "Transformers",
+    "A transformer uses attention to let sequence positions exchange information."
+  ],
+  [
+    "Causal masking",
+    "A causal mask keeps a position from attending to future tokens."
+  ],
+  [
+    "Multi-head attention",
+    "Different attention heads can combine information from different positions in parallel."
+  ],
+  [
+    "Cross-attention",
+    "Cross-attention lets one sequence draw information from another representation."
+  ],
+  [
+    "Residual connections",
+    "A residual connection adds a layer's input to its transformed output."
+  ],
+  [
+    "Layer normalization",
+    "Layer normalization rescales a token's features using statistics across those features."
+  ],
+  [
+    "Logits",
+    "Logits are raw scores a model produces before converting them to probabilities."
+  ],
+  [
+    "Softmax",
+    "Softmax turns a set of scores into positive probabilities that add up to one."
+  ],
+  [
+    "Top-p sampling",
+    "Top-p sampling draws from the smallest set of likely tokens reaching a chosen total probability."
+  ],
+  [
+    "Greedy decoding",
+    "Greedy decoding chooses the highest-scoring next token at every step."
+  ],
+  [
+    "Beam search",
+    "Beam search keeps several promising partial sequences as generation proceeds."
+  ],
+  [
+    "KV cache",
+    "A key-value cache reuses attention data from earlier tokens during generation."
+  ],
+  [
+    "Prefix caching",
+    "A server can reuse work from a shared prompt prefix across requests."
+  ],
+  [
+    "Speculative decoding",
+    "A smaller model can draft tokens that a larger model checks together."
+  ],
+  [
+    "Time to first token",
+    "Time to first token measures the wait until the first output token arrives."
+  ],
+  [
+    "Inter-token latency",
+    "Inter-token latency measures the delay between successive output tokens."
+  ],
+  [
+    "Continuous batching",
+    "A serving system can add a new request when another finishes mid-batch."
+  ],
+  [
+    "Prefill and decode",
+    "Prefill processes the prompt. Decoding then generates new tokens in sequence."
+  ],
+  [
+    "Token streaming",
+    "Streaming displays generated text in pieces as it becomes available."
+  ],
+  [
+    "Context parallelism",
+    "Context parallelism splits work on a long sequence across multiple devices."
+  ],
+  [
+    "Model routing",
+    "A model router picks which model will handle a particular request."
+  ],
+  [
+    "LLM-as-a-judge",
+    "A language model can score another model's response against a rubric."
+  ],
+  [
+    "Pairwise evaluation",
+    "Pairwise evaluation asks which of two responses better meets the same request."
+  ],
+  [
+    "Benchmark contamination",
+    "A benchmark score may be inflated if its questions appeared in training data."
+  ],
+  [
+    "Evaluation rubrics",
+    "A rubric makes the criteria for judging an answer explicit."
+  ],
+  [
+    "Task success rate",
+    "An agent's task success rate counts the share of attempts that reach a defined goal."
+  ],
+  [
+    "Vision-language models",
+    "A vision-language model connects visual input with language tasks."
+  ],
+  [
+    "Vision-language-action models",
+    "A VLA model can turn an image and a verbal instruction into a robot action."
+  ],
+  [
+    "World models",
+    "A world model predicts how an environment may change after an action."
+  ],
+  [
+    "Sim-to-real transfer",
+    "Sim-to-real transfer applies a skill learned in simulation to a physical setting."
+  ],
+  [
+    "Domain randomization",
+    "Varying simulated conditions can help a model handle unfamiliar real settings."
+  ],
+  [
+    "Digital twins",
+    "A digital twin links a virtual representation to data from a real system."
+  ],
+  [
+    "Contrastive learning",
+    "Contrastive learning can bring matching examples closer together in an embedding space."
+  ],
+  [
+    "Zero-shot learning",
+    "A model can tackle a task without being shown labeled examples of that task."
+  ],
+  [
+    "Out-of-distribution inputs",
+    "An input can fall outside the kinds of examples a model was trained to handle."
+  ],
+  [
+    "Model drift monitoring",
+    "Monitoring tracks changes in a deployed model's inputs or performance over time."
+  ],
+  [
+    "Tokenization",
+    "A tokenizer splits text into units the model can represent as IDs."
+  ],
+  [
+    "Byte-pair encoding",
+    "During training, BPE repeatedly merges a frequent adjacent pair into one token."
+  ],
+  [
+    "Subword tokens",
+    "A rare word can be represented by several familiar pieces."
+  ],
+  [
+    "Padding masks",
+    "A padding mask keeps filler positions out of an attention calculation."
+  ],
+  [
+    "Special tokens",
+    "Reserved tokens can mark boundaries or roles in a model's input."
+  ],
+  [
+    "Vocabulary size",
+    "A tokenizer's vocabulary size counts its distinct token IDs."
+  ],
+  [
+    "Out-of-vocabulary words",
+    "A tokenizer may split an unfamiliar word into smaller units or use an unknown token."
+  ],
+  [
+    "Perplexity",
+    "Lower perplexity means a language model assigned higher probabilities to the actual tokens on average."
+  ],
+  [
+    "Masked language modeling",
+    "The model learns to recover hidden tokens using surrounding text."
+  ],
+  [
+    "Sequence-to-sequence models",
+    "A sequence-to-sequence model turns one ordered sequence into another."
+  ],
+  [
+    "Encoder",
+    "An encoder converts an input into representations that capture useful information."
+  ],
+  [
+    "Decoder",
+    "A text decoder uses its current context to predict the next output token."
+  ],
+  [
+    "Bidirectional context",
+    "A token's representation can use information from both sides of its position."
+  ],
+  [
+    "Self-attention",
+    "Self-attention combines information from different positions in the same sequence."
+  ],
+  [
+    "Attention heads",
+    "Different heads can learn different patterns of relationships between tokens."
+  ],
+  [
+    "Rotary position embeddings",
+    "RoPE rotates query and key features so attention can reflect relative positions."
+  ],
+  [
+    "Sliding-window attention",
+    "Each position attends to a nearby window of tokens."
+  ],
+  [
+    "Grouped-query attention",
+    "Several query heads share the same key and value heads."
+  ],
+  [
+    "Sparse attention",
+    "Sparse attention connects selected pairs of positions to reduce computation."
+  ],
+  [
+    "FlashAttention",
+    "FlashAttention computes exact attention in tiles to reduce memory traffic."
+  ],
+  [
+    "Cross-entropy loss",
+    "Cross-entropy penalizes a prediction when it gives the observed answer low probability."
+  ],
+  [
+    "Mean squared error",
+    "Averaging squared errors gives large prediction mistakes extra weight."
+  ],
+  [
+    "Mean absolute error",
+    "Mean absolute error averages the sizes of prediction errors, ignoring their signs."
+  ],
+  [
+    "Stochastic gradient descent",
+    "SGD estimates a training update from a sampled example or a small batch."
+  ],
+  [
+    "Momentum",
+    "Momentum carries information from previous gradients into the next update."
+  ],
+  [
+    "Adam optimizer",
+    "Adam uses running estimates of gradients and squared gradients to scale updates."
+  ],
+  [
+    "Weight decay",
+    "Weight decay shrinks model weights during training."
+  ],
+  [
+    "Gradient clipping",
+    "Gradient clipping limits the size of an update signal when gradients get too large."
+  ],
+  [
+    "Learning-rate warmup",
+    "Warmup gradually raises the learning rate during the first training steps."
+  ],
+  [
+    "Gradient accumulation",
+    "Several small batches can contribute gradients before a single optimizer update."
+  ],
+  [
+    "Sparsity",
+    "A sparse representation contains many zero or inactive values."
+  ],
+  [
+    "Mixed precision",
+    "Training can use lower precision for speed and higher precision for sensitive calculations."
+  ],
+  [
+    "Activation checkpointing",
+    "Saving fewer intermediate activations trades extra computation for lower memory use."
+  ],
+  [
+    "Data parallelism",
+    "Model copies train on different data batches and synchronize their gradients."
+  ],
+  [
+    "Tensor parallelism",
+    "Tensor parallelism splits parts of a single model operation across devices."
+  ],
+  [
+    "Pipeline parallelism",
+    "Different devices run different stages of a model like an assembly line."
+  ],
+  [
+    "Scaling laws",
+    "Empirical scaling laws describe how performance varies with factors such as data, compute, and model size."
+  ],
+  [
+    "Ablation studies",
+    "Removing one component at a time helps estimate its contribution."
+  ],
+  [
+    "Random search",
+    "Random search samples candidate hyperparameter settings from a chosen range."
+  ],
+  [
+    "Grid search",
+    "Grid search tests every combination in a predefined set of settings."
+  ],
+  [
+    "Data deduplication",
+    "Removing repeated examples can limit their influence during training."
+  ],
+  [
+    "Data provenance",
+    "Provenance records where data came from and how it was processed."
+  ],
+  [
+    "Data lineage",
+    "Lineage traces how a dataset or output was derived from earlier inputs."
+  ],
+  [
+    "Label noise",
+    "Incorrect or inconsistent target labels can mislead a learner."
+  ],
+  [
+    "Inter-annotator agreement",
+    "Agreement measures how consistently different people label the same examples."
+  ],
+  [
+    "Weak supervision",
+    "Imperfect rules or other noisy signals can provide training labels at scale."
+  ],
+  [
+    "Pseudo-labeling",
+    "A model's predictions can supply training targets for unlabeled examples."
+  ],
+  [
+    "Curriculum learning",
+    "A training curriculum changes which examples the learner sees as training progresses."
+  ],
+  [
+    "Hard negatives",
+    "Hard negatives look relevant at first but are incorrect matches."
+  ],
+  [
+    "Data cards",
+    "A data card documents a dataset's contents, origins, intended uses, and limits."
+  ],
+  [
+    "F1 score",
+    "F1 combines precision and recall using their harmonic mean."
+  ],
+  [
+    "Specificity",
+    "Specificity is the fraction of actual negatives correctly predicted as negative."
+  ],
+  [
+    "ROC curves",
+    "An ROC curve plots true positive rate against false positive rate across thresholds."
+  ],
+  [
+    "Precision-recall curves",
+    "A precision-recall curve shows how precision and recall change across thresholds."
+  ],
+  [
+    "Macro averaging",
+    "Macro averaging gives each class equal weight when combining class-level scores."
+  ],
+  [
+    "Micro averaging",
+    "Micro averaging pools counts across classes before calculating the metric."
+  ],
+  [
+    "Top-k accuracy",
+    "A prediction counts as correct if the true label appears among the top k choices."
+  ],
+  [
+    "Mean reciprocal rank",
+    "MRR averages the reciprocal rank of the first relevant result for each query."
+  ],
+  [
+    "Intersection over union",
+    "IoU divides the overlap of two regions by their combined area."
+  ],
+  [
+    "Brier score",
+    "For a binary event, the Brier score averages squared gaps between predicted probabilities and outcomes."
+  ],
+  [
+    "Principal component analysis",
+    "PCA finds directions that capture the most variance in the data."
+  ],
+  [
+    "K-means clustering",
+    "K-means alternates between assigning points to nearby centers and updating those centers."
+  ],
+  [
+    "DBSCAN",
+    "DBSCAN finds dense groups of points and can mark isolated points as noise."
+  ],
+  [
+    "Hierarchical clustering",
+    "Hierarchical clustering creates nested groups that can be shown as a tree."
+  ],
+  [
+    "Anomaly detection",
+    "Anomaly detection flags examples that differ from an expected pattern."
+  ],
+  [
+    "One-hot encoding",
+    "One-hot encoding represents a category by turning on one position in a vector."
+  ],
+  [
+    "Standardization",
+    "Standardization subtracts the training mean and divides by the training standard deviation."
+  ],
+  [
+    "Min-max scaling",
+    "Min-max scaling maps values using a chosen minimum and maximum."
+  ],
+  [
+    "Imputation",
+    "Imputation fills missing values using a chosen rule or learned estimate."
+  ],
+  [
+    "Feature engineering",
+    "Feature engineering transforms raw inputs into signals that may help a model."
+  ],
+  [
+    "Generative adversarial networks",
+    "A GAN trains a generator alongside a discriminator that tries to distinguish real and generated samples."
+  ],
+  [
+    "Variational autoencoders",
+    "A VAE learns a distribution over latent representations from which new samples can be generated."
+  ],
+  [
+    "Diffusion schedules",
+    "A noise schedule controls how much noise is added at different steps of diffusion training."
+  ],
+  [
+    "Latent diffusion",
+    "Latent diffusion performs denoising in a compressed representation before decoding an image."
+  ],
+  [
+    "Classifier-free guidance",
+    "Classifier-free guidance combines conditional and unconditional predictions to steer generation toward a prompt."
+  ],
+  [
+    "Inpainting",
+    "Inpainting fills a selected region using surrounding context and optional guidance."
+  ],
+  [
+    "Outpainting",
+    "Outpainting generates new content beyond an image's original edges."
+  ],
+  [
+    "ControlNet",
+    "ControlNet can guide an image diffusion model with a spatial input such as edges or a pose."
+  ],
+  [
+    "Style transfer",
+    "Style transfer applies visual characteristics of one image to the content of another."
+  ],
+  [
+    "Super-resolution",
+    "Super-resolution estimates a higher-resolution image from a lower-resolution input."
+  ],
+  [
+    "Spectrograms",
+    "A spectrogram shows how a signal's frequency content changes over time."
+  ],
+  [
+    "Mel spectrograms",
+    "A mel spectrogram groups audio energy into bands spaced on the mel frequency scale."
+  ],
+  [
+    "Word error rate",
+    "Word error rate counts substitutions, deletions, and insertions relative to the reference word count."
+  ],
+  [
+    "Speaker diarization",
+    "Diarization labels segments of a recording according to who spoke when."
+  ],
+  [
+    "Voice activity detection",
+    "Voice activity detection identifies portions of audio that contain speech."
+  ],
+  [
+    "Source separation",
+    "Source separation estimates individual sound sources from a mixture."
+  ],
+  [
+    "Neural vocoders",
+    "A neural vocoder can turn acoustic features into an audio waveform."
+  ],
+  [
+    "Forced alignment",
+    "Forced alignment matches a known transcript to timing in a recording."
+  ],
+  [
+    "Frame sampling",
+    "A video model can process selected frames to reduce the amount of input."
+  ],
+  [
+    "Optical flow",
+    "Optical flow estimates the apparent motion of image points between frames."
+  ],
+  [
+    "Policies in RL",
+    "A policy chooses actions, or their probabilities, from the agent's available information."
+  ],
+  [
+    "Value functions",
+    "A value function estimates expected future return from a state under a policy."
+  ],
+  [
+    "Q-values",
+    "A Q-value estimates future return for taking a particular action in a state and then following a policy."
+  ],
+  [
+    "Discount factors",
+    "A discount factor controls how strongly later rewards influence the current return."
+  ],
+  [
+    "Exploration",
+    "Exploration tries actions to learn about outcomes that are still uncertain."
+  ],
+  [
+    "Experience replay",
+    "Replay stores past transitions so they can be sampled again for learning."
+  ],
+  [
+    "Offline reinforcement learning",
+    "Offline RL learns a policy from a fixed dataset of past interactions."
+  ],
+  [
+    "Imitation learning",
+    "Imitation learning uses demonstrations to train behavior."
+  ],
+  [
+    "Behavior cloning",
+    "Behavior cloning directly trains a policy to predict the demonstrator's action from observations."
+  ],
+  [
+    "Counterfactual explanations",
+    "A counterfactual explanation shows a change to an input that would alter the model's output."
+  ],
+  [
+    "Collaborative filtering",
+    "A recommender can suggest items based on patterns in many users' past choices."
+  ],
+  [
+    "Content-based filtering",
+    "A recommender can suggest items with features similar to things you already liked."
+  ],
+  [
+    "Implicit feedback",
+    "Clicks and watch time can hint at preferences even when nobody leaves a rating."
+  ],
+  [
+    "Cold start",
+    "A new user or item has little interaction history to guide recommendations."
+  ],
+  [
+    "Matrix factorization",
+    "A recommender can approximate a user-item score table with two smaller tables of factors."
+  ],
+  [
+    "Two-tower models",
+    "Separate encoders turn a user and an item into vectors that can be compared."
+  ],
+  [
+    "Candidate generation",
+    "A recommender first selects a manageable shortlist from a much larger catalog."
+  ],
+  [
+    "Popularity bias",
+    "Frequently shown items can gain even more interactions and crowd out lesser-known choices."
+  ],
+  [
+    "Recommendation diversity",
+    "A diverse list covers different kinds of items a user might enjoy."
+  ],
+  [
+    "Position bias",
+    "An item can attract more clicks just because it appears higher on the list."
+  ],
+  [
+    "Forecast horizon",
+    "The forecast horizon is how far ahead a prediction reaches."
+  ],
+  [
+    "Seasonality",
+    "A seasonal pattern returns at regular intervals, such as every weekend."
+  ],
+  [
+    "Time-series trend",
+    "A trend is a sustained increase or decrease underneath shorter fluctuations."
+  ],
+  [
+    "Lag features",
+    "A past value can become an input for predicting a later value."
+  ],
+  [
+    "Autocorrelation",
+    "Autocorrelation measures how a series relates to a shifted copy of itself."
+  ],
+  [
+    "Differencing",
+    "Subtracting the previous observation turns a series of levels into a series of changes."
+  ],
+  [
+    "Seasonal naive forecast",
+    "A seasonal naive forecast copies the value from the last matching season."
+  ],
+  [
+    "Exponential smoothing",
+    "Simple exponential smoothing gives recent observations more weight than older ones."
+  ],
+  [
+    "Rolling-origin evaluation",
+    "Moving the forecast date forward tests predictions against successive future periods."
+  ],
+  [
+    "Prediction intervals",
+    "A prediction interval gives a range intended to cover a future observation at a stated rate."
+  ],
+  [
+    "Knowledge graphs",
+    "A knowledge graph represents facts as entities linked by named relationships."
+  ],
+  [
+    "Directed graphs",
+    "A directed edge represents a relationship that goes from one node to another."
+  ],
+  [
+    "Bipartite graphs",
+    "A bipartite graph has two groups of nodes, with edges only between the groups."
+  ],
+  [
+    "Node classification",
+    "Node classification predicts a label for an individual node in a graph."
+  ],
+  [
+    "Link prediction",
+    "Link prediction scores whether a connection is likely between two nodes."
+  ],
+  [
+    "Graph classification",
+    "Graph classification predicts a label for an entire graph."
+  ],
+  [
+    "Graph neural networks",
+    "A graph neural network learns representations using nodes and their connections."
+  ],
+  [
+    "Message passing",
+    "In a graph model, a node can update its features using messages from its neighbors."
+  ],
+  [
+    "Graph pooling",
+    "Graph pooling can combine node representations into one summary for the graph."
+  ],
+  [
+    "Oversmoothing in GNNs",
+    "Repeated mixing can make node representations too similar to tell apart."
+  ],
+  [
+    "Expert systems",
+    "An expert system applies encoded domain rules to facts to reach conclusions."
+  ],
+  [
+    "Forward chaining",
+    "Forward chaining starts with known facts and fires rules to derive new facts."
+  ],
+  [
+    "Backward chaining",
+    "Backward chaining starts with a goal and checks which conditions would establish it."
+  ],
+  [
+    "Constraint satisfaction",
+    "A solution assigns values that satisfy all the stated constraints."
+  ],
+  [
+    "State-space search",
+    "A search algorithm explores possible states connected by valid actions."
+  ],
+  [
+    "Breadth-first search",
+    "Breadth-first search explores states one edge away before moving two edges away."
+  ],
+  [
+    "Depth-first search",
+    "Depth-first search follows one branch until it must backtrack."
+  ],
+  [
+    "A-star search",
+    "A-star prioritizes paths using cost so far plus an estimate of the cost remaining."
+  ],
+  [
+    "Minimax",
+    "In a two-player zero-sum game, minimax plans for the opponent's best reply."
+  ],
+  [
+    "Monte Carlo tree search",
+    "Simulated playthroughs help a search tree concentrate on promising moves."
+  ],
+  [
+    "Logistic regression",
+    "Logistic regression maps a weighted input score to a probability for a binary outcome."
+  ],
+  [
+    "Support vector machines",
+    "A linear support vector machine fits a separating boundary with a wide margin."
+  ],
+  [
+    "Kernel trick",
+    "A kernel measures similarity as if data had been mapped into another feature space."
+  ],
+  [
+    "Naive Bayes",
+    "Naive Bayes combines evidence by treating features as independent given the class."
+  ],
+  [
+    "Bagging",
+    "Bagging combines models trained on different bootstrap samples of the training set."
+  ],
+  [
+    "Random forests",
+    "A random forest combines trees grown with randomness in examples and candidate features."
+  ],
+  [
+    "Gradient boosting",
+    "Gradient boosting grows a model step by step by fitting new learners to loss gradients."
+  ],
+  [
+    "Stacking",
+    "Stacking trains a second model to combine predictions from several base models."
+  ],
+  [
+    "Bias-variance tradeoff",
+    "Simpler and more flexible models can trade systematic error against sensitivity to training data."
+  ],
+  [
+    "Learning curves",
+    "A learning curve can show how training and validation scores change as training data grows."
+  ],
+  [
+    "Prior probability",
+    "A prior describes uncertainty before the current evidence is observed."
+  ],
+  [
+    "Likelihood",
+    "A likelihood compares how well different hypotheses could have produced the observed data."
+  ],
+  [
+    "Posterior probability",
+    "A posterior combines a prior with observed evidence to update uncertainty."
+  ],
+  [
+    "Aleatoric uncertainty",
+    "Some uncertainty comes from variation in outcomes even for similar inputs."
+  ],
+  [
+    "Epistemic uncertainty",
+    "Uncertainty from limited knowledge can shrink as informative data arrives."
+  ],
+  [
+    "Bootstrapping",
+    "Resampling a dataset with replacement helps estimate how a statistic varies."
+  ],
+  [
+    "Confounding",
+    "A common cause can make two quantities look related even without a direct effect."
+  ],
+  [
+    "Randomized experiments",
+    "Random assignment helps separate an intervention's effect from preexisting group differences."
+  ],
+  [
+    "Do-operator",
+    "The do-operator represents setting a variable by intervention in a causal model."
+  ],
+  [
+    "Collider bias",
+    "Selecting on a common effect can create an association between its causes."
+  ],
+  [
+    "Feature importance",
+    "A feature importance score summarizes how much a model relies on a feature under a chosen measure."
+  ],
+  [
+    "Permutation importance",
+    "Shuffling one feature and measuring the score drop can reveal how much a model uses it."
+  ],
+  [
+    "Partial dependence",
+    "A partial dependence plot averages model predictions while one feature is set to different values."
+  ],
+  [
+    "ICE plots",
+    "An ICE plot traces one case's prediction as a chosen feature varies."
+  ],
+  [
+    "SHAP values",
+    "SHAP assigns feature contributions that add up from a baseline to one model prediction."
+  ],
+  [
+    "LIME",
+    "LIME fits a simple local model to approximate a complex model near one example."
+  ],
+  [
+    "Surrogate models",
+    "A simpler surrogate can approximate the behavior of a more complex model."
+  ],
+  [
+    "Error slicing",
+    "Evaluating separate subsets can reveal mistakes hidden by an overall score."
+  ],
+  [
+    "Demographic parity",
+    "For binary decisions, demographic parity means equal positive prediction rates across groups."
+  ],
+  [
+    "Equal opportunity",
+    "Equal opportunity compares true positive rates across groups."
+  ],
+  [
+    "Non-maximum suppression",
+    "Non-maximum suppression keeps a high-scoring box and removes strongly overlapping alternatives."
+  ],
+  [
+    "Panoptic segmentation",
+    "Panoptic segmentation labels every pixel and separates individual countable objects."
+  ],
+  [
+    "Keypoint detection",
+    "Keypoint detection locates selected landmarks, such as joints or corners."
+  ],
+  [
+    "Pose estimation",
+    "Pose estimation infers how a body or object is arranged in space."
+  ],
+  [
+    "Depth estimation",
+    "Depth estimation predicts how far scene points are from the camera."
+  ],
+  [
+    "Stereo disparity",
+    "The same point appears at different horizontal positions in a rectified stereo pair."
+  ],
+  [
+    "Camera intrinsics",
+    "Camera intrinsics describe internal projection parameters such as focal length and principal point."
+  ],
+  [
+    "Visual odometry",
+    "Visual odometry estimates camera motion from a sequence of images."
+  ],
+  [
+    "Image registration",
+    "Image registration aligns images of the same scene into a common coordinate system."
+  ],
+  [
+    "Receptive fields",
+    "A unit's receptive field is the input region that can influence its output."
+  ],
+  [
+    "Named entity recognition",
+    "Named entity recognition locates mentions such as people, places, and organizations in text."
+  ],
+  [
+    "Entity linking",
+    "Entity linking connects a text mention to the intended entry in a knowledge base."
+  ],
+  [
+    "Coreference resolution",
+    "Coreference resolution identifies mentions that refer to the same entity."
+  ],
+  [
+    "Dependency parsing",
+    "Dependency parsing identifies grammatical links between words in a sentence."
+  ],
+  [
+    "Part-of-speech tagging",
+    "Part-of-speech tagging assigns grammatical categories to words in context."
+  ],
+  [
+    "Lemmatization",
+    "Lemmatization maps an inflected word to its dictionary form using linguistic information."
+  ],
+  [
+    "Sentiment analysis",
+    "Sentiment analysis estimates the attitude expressed in a piece of text."
+  ],
+  [
+    "Intent classification",
+    "Intent classification identifies what a user is trying to accomplish with an utterance."
+  ],
+  [
+    "Slot filling",
+    "Slot filling extracts details needed to carry out an identified intent."
+  ],
+  [
+    "Word sense disambiguation",
+    "Word sense disambiguation uses context to choose the intended meaning of a word."
+  ],
+  [
+    "Feature stores",
+    "A feature store manages reusable model inputs for training and serving."
+  ],
+  [
+    "Training-serving skew",
+    "A model can fail when inputs are prepared differently during training and deployment."
+  ],
+  [
+    "Shadow deployment",
+    "A shadow model receives copies of live requests while the existing model supplies the response."
+  ],
+  [
+    "Canary releases",
+    "A canary release sends a small share of live traffic to a new model first."
+  ],
+  [
+    "Model registries",
+    "A model registry records versions and metadata so teams can identify the model they need."
+  ],
+  [
+    "Experiment tracking",
+    "Recording runs, settings, and results makes model experiments easier to compare."
+  ],
+  [
+    "Champion-challenger testing",
+    "A challenger model is compared with the current champion on agreed criteria."
+  ],
+  [
+    "Human preference data",
+    "Comparisons from people can teach a system which outputs they tend to prefer."
+  ],
+  [
+    "Interleaving tests",
+    "Mixing results from two rankers into one list can reveal which ranker users favor."
+  ],
+  [
+    "Feedback loops",
+    "A model's outputs can change the data it will learn from later."
+  ]
+]

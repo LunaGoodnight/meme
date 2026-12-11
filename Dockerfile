@@ -1,9 +1,9 @@
 # Use a lightweight base image
-FROM node:20-alpine
+FROM node:22.23.4-alpine
 
 # Install pnpm
 # Create a non-root user and group (with UID and GID 1001)
-RUN corepack enable && corepack prepare pnpm@latest --activate && addgroup -g 1001 appgroup && \
+RUN corepack enable && corepack prepare pnpm@11.1.2 --activate && addgroup -g 1001 appgroup && \
     adduser -D -u 1001 -G appgroup appuser
 
 # Set working directory
@@ -22,6 +22,7 @@ COPY . .
 
 # Build the Next.js application
 # Change ownership of app files (good security!)
+ARG NEXT_PUBLIC_API_URL=https://api.meme.vividcats.org/api
 RUN pnpm run build && chown -R appuser:appgroup /app
 
 # Expose the app port (Next.js default is 3000)
@@ -31,4 +32,4 @@ EXPOSE 3000
 USER appuser
 
 # Start your Next.js app (confirm "start" exists in scripts)
-CMD ["pnpm", "start"]
+CMD ["node", "node_modules/next/dist/bin/next", "start"]

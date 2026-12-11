@@ -12,7 +12,7 @@ VPS_PATH="/srv/projects/meme"
 
 IMAGE_NAME="meme-frontend"
 FULL_IMAGE="${USERNAME}/${IMAGE_NAME}:latest"
-API_URL="https://api.meme.vividcats.org"
+API_URL="https://api.meme.vividcats.org/api"
 
 echo "Step 1: Building Docker image..."
 docker build --no-cache --platform linux/amd64 --build-arg NEXT_PUBLIC_API_URL="${API_URL}" -t "${FULL_IMAGE}" .
