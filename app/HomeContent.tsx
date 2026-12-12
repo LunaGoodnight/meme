@@ -16,6 +16,9 @@ export const HomeContent = () => {
         <Link href="/topics/ai" className="rounded-full bg-teal-100 px-4 py-2 font-semibold text-teal-950 hover:bg-teal-200">
           AI 貓咪圖鑑 →
         </Link>
+        <Link href="/topics/beauty" className="rounded-full bg-pink-100 px-4 py-2 font-semibold text-pink-950 hover:bg-pink-200">
+          AI 正妹專欄 →
+        </Link>
       </nav>
       <div className="">
         <MemeUploader onBatchComplete={() => setGalleryKey((key) => key + 1)} />
