@@ -15,8 +15,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "梗圖喵喵",
-  description: "快來分享好笑梗圖！",
+  metadataBase: new URL("https://meme.vividcats.org"),
+  title: "梗圖喵喵｜每天更新好笑梗圖、AI 正妹專欄",
+  description: "每天更新繁體中文與英文好笑梗圖、貓咪梗圖、上班族梗圖，還有 AI 正妹專欄與 AI 貓咪圖鑑，免費看、免費分享。",
+  openGraph: {
+    title: "梗圖喵喵｜每天更新好笑梗圖",
+    description: "好笑梗圖、貓咪梗圖、AI 正妹專欄，每天更新。",
+    url: "https://meme.vividcats.org",
+    siteName: "梗圖喵喵",
+    locale: "zh_TW",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

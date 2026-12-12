@@ -115,6 +115,18 @@ export const ImageView = ({
           </span>
         )}
       </nav>
+      <div className="flex flex-wrap justify-center gap-2">
+        {[
+          ["分享到 LINE", `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(`https://meme.vividcats.org/${posts.id}`)}`],
+          ["分享到 Facebook", `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://meme.vividcats.org/${posts.id}`)}`],
+          ["分享到 Threads", `https://www.threads.net/intent/post?text=${encodeURIComponent(`${(posts.keywords || []).join(" ")} https://meme.vividcats.org/${posts.id}`)}`],
+          ["分享到 X", `https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://meme.vividcats.org/${posts.id}`)}&text=${encodeURIComponent((posts.keywords || []).join(" "))}`],
+        ].map(([label, href]) => (
+          <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="rounded bg-zinc-800 p-4 text-white hover:bg-zinc-600">
+            {label}
+          </a>
+        ))}
+      </div>
       <div className="flex justify-center">
         <button
           onClick={onCopyImageUrl}

@@ -14,12 +14,17 @@ export async function generateMetadata({
 
   const imageUrl = posts?.imageUrl;
 
+  const kw: string[] = posts?.keywords || [];
+  const title = kw.length ? `${kw.join("・")}｜梗圖喵喵` : "梗圖喵喵";
+  const description = kw.length
+    ? `${kw.join("、")}，更多好笑梗圖與 AI 正妹專欄都在梗圖喵喵，每天更新。`
+    : "更多好笑梗圖都在梗圖喵喵，每天更新。";
   return {
-    title: posts?.title || "Meme",
-    description: posts?.description || "Check out this meme!",
+    title,
+    description,
     openGraph: {
-      title: posts?.title || "Meme",
-      description: posts?.description || "Check out this meme!",
+      title,
+      description,
       ...(isVideoUrl(imageUrl || "")
         ? { videos: [{ url: imageUrl, type: "video/mp4" }] }
         : { images: [imageUrl] }),
@@ -27,8 +32,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: isVideoUrl(imageUrl || "") ? "summary" : "summary_large_image",
-      title: posts?.title || "Meme",
-      description: posts?.description || "Check out this meme!",
+      title,
+      description,
       ...(isVideoUrl(imageUrl || "") ? {} : { images: [imageUrl] }),
     },
   };
