@@ -1,35 +1,21 @@
-# Use a lightweight base image
-FROM node:22.23.4-alpine
-
-# Install pnpm
-# Create a non-root user and group (with UID and GID 1001)
-RUN corepack enable && corepack prepare pnpm@11.1.2 --activate && addgroup -g 1001 appgroup && \
-    adduser -D -u 1001 -G appgroup appuser
-
-# Set working directory
+# Stage 1: build (thrown away)
+FROM node:22.23.4-alpine AS builder
+RUN corepack enable && corepack prepare pnpm@11.1.2 --activate
 WORKDIR /app
-
-# Copy dependency files first for layer caching
-COPY package.json ./
-COPY pnpm-lock.yaml ./
-COPY pnpm-workspace.yaml ./
-
-# Install dependencies
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
-
-# Copy the rest of your application code
 COPY . .
-
-# Build the Next.js application
-# Change ownership of app files (good security!)
 ARG NEXT_PUBLIC_API_URL=https://api.meme.vividcats.org/api
-RUN pnpm run build && chown -R appuser:appgroup /app
+RUN pnpm run build
 
-# Expose the app port (Next.js default is 3000)
+# Stage 2: run (only this ships)
+FROM node:22.23.4-alpine AS runner
+RUN addgroup -g 1001 appgroup && adduser -D -u 1001 -G appgroup appuser
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=builder --chown=appuser:appgroup /app/.next/standalone ./
+COPY --from=builder --chown=appuser:appgroup /app/.next/static ./.next/static
+COPY --from=builder --chown=appuser:appgroup /app/public ./public
 EXPOSE 3000
-
-# Switch to non-root user
 USER appuser
-
-# Start your Next.js app (confirm "start" exists in scripts)
-CMD ["node", "node_modules/next/dist/bin/next", "start"]
+CMD ["node", "server.js"]
