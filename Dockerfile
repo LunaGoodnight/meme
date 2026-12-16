@@ -1,5 +1,5 @@
 # Stage 1: build (thrown away)
-FROM node:22.23.4-alpine AS builder
+FROM node:22.24.0-alpine AS builder
 RUN corepack enable && corepack prepare pnpm@11.1.2 --activate
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -9,7 +9,7 @@ ARG NEXT_PUBLIC_API_URL=https://api.meme.vividcats.org/api
 RUN pnpm run build
 
 # Stage 2: run (only this ships)
-FROM node:22.23.4-alpine AS runner
+FROM node:22.24.0-alpine AS runner
 RUN addgroup -g 1001 appgroup && adduser -D -u 1001 -G appgroup appuser
 WORKDIR /app
 ENV NODE_ENV=production
