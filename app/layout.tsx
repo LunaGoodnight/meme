@@ -48,7 +48,7 @@ export default function RootLayout({
         />
         {children}
         <footer className="mt-12 border-t border-zinc-200 px-6 py-6 text-center text-sm text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-          <div className="mb-2">Luna 的其他作品：<a href="https://koi.vividcats.org/" className="hover:underline">集集王</a> · <a href="https://meme.vividcats.org/" className="hover:underline">梗圖喵喵</a> · <a href="https://novel.vividcats.org/" className="hover:underline">唱秋小說</a> · <a href="https://jobs.vividcats.org/" className="hover:underline">Job Radar</a> · <a href="https://play.vividcats.org/" className="hover:underline">Playroom</a> · <a href="https://typhoon.vividcats.org/" className="hover:underline">貓颱風</a></div>
+          <div className="mb-2">其他作品：<a href="https://koi.vividcats.org/" className="hover:underline">集集王</a> · <a href="https://meme.vividcats.org/" className="hover:underline">梗圖喵喵</a> · <a href="https://novel.vividcats.org/" className="hover:underline">唱秋小說</a> · <a href="https://jobs.vividcats.org/" className="hover:underline">Job Radar</a> · <a href="https://play.vividcats.org/" className="hover:underline">Playroom</a> · <a href="https://typhoon.vividcats.org/" className="hover:underline">貓颱風</a></div>
           <Link href="/privacy" className="hover:underline">
             隱私權政策
           </Link>
