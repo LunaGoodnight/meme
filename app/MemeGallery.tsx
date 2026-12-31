@@ -63,7 +63,7 @@ export default function MemeGallery() {
 
     if (initialLoading) {
         return (
-            <div key="initial-loader" className="flex justify-center min-h-screen pt-20">
+            <div key="initial-loader" data-more-memes className="flex justify-center min-h-screen pt-20">
                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
             </div>
         );
@@ -77,7 +77,7 @@ export default function MemeGallery() {
                 ))}
             </div>
 
-            <div key={page} ref={loadMoreRef} className="flex h-24 items-center justify-center">
+            <div key={page} ref={loadMoreRef} data-more-memes={hasMore || undefined} className="flex h-24 items-center justify-center">
                 {loading && (
                     <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
                 )}
