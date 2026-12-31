@@ -1,7 +1,7 @@
 // components/MemeCard.tsx
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Meme, MemeService, isVideoUrl } from "@/app/meme";
 import { useRouter } from "next/navigation";
 
@@ -15,7 +15,6 @@ export default function MemeCard({ meme, onDelete }: MemeCardProps) {
   const [imageError, setImageError] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
 
-  const [calculatedHeight, setCalculatedHeight] = useState(192); // default 48 * 4 = 192px
   const router = useRouter();
   const handleOpenTab = ({ id }: { id: number }) => {
     router.push(`/${id}`);
@@ -40,38 +39,13 @@ export default function MemeCard({ meme, onDelete }: MemeCardProps) {
     alert("Image URL copied to clipboard!");
   };
 
-  useEffect(() => {
-    setImageError(false);
-    if (isVideoUrl(meme.imageUrl)) return;
-    function getImageDimensions(
-      url: string,
-    ): Promise<{ width: number; height: number }> {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve({ width: img.width, height: img.height });
-        img.onerror = reject;
-        img.src = url;
-      });
-    }
-
-    getImageDimensions(meme.imageUrl)
-      .then((res: { width: number; height: number }) => {
-        // Calculate height based on card width (assuming card width is around 300px)
-        const cardWidth = 300;
-        const aspectRatio = res.height / res.width;
-        const newHeight = Math.max(192, Math.min(400, cardWidth * aspectRatio)); // min 192px, max 400px
-        setCalculatedHeight(newHeight);
-      })
-      .catch(() => setImageError(true));
-  }, [meme.imageUrl]);
-
   return (
     <div
       onClick={() => handleOpenTab({ id: meme.id })}
       className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer"
     >
       {/* Image */}
-      <div className="relative" style={{ minHeight: `${calculatedHeight}px` }}>
+      <div className="relative aspect-[4/3] bg-zinc-100">
         {!imageError ? (
           isVideoUrl(meme.imageUrl) ? (
             <video
@@ -79,7 +53,7 @@ export default function MemeCard({ meme, onDelete }: MemeCardProps) {
               controls
               playsInline
               preload="metadata"
-              className="w-full h-auto object-contain"
+              className="absolute inset-0 size-full object-contain"
               onClick={(event) => event.stopPropagation()}
               onError={() => setImageError(true)}
             />
@@ -88,16 +62,12 @@ export default function MemeCard({ meme, onDelete }: MemeCardProps) {
               loading="lazy"
               src={meme.imageUrl}
               alt="Meme"
-              className="w-full h-auto object-cover"
-              style={{ minHeight: `${calculatedHeight}px` }}
+              className="absolute inset-0 size-full object-contain"
               onError={() => setImageError(true)}
             />
           )
         ) : (
-          <div
-            className="w-full bg-gray-200 flex items-center justify-center"
-            style={{ height: `${calculatedHeight}px` }}
-          >
+          <div className="absolute inset-0 flex items-center justify-center">
             <span className="text-gray-500">Media failed to load</span>
           </div>
         )}

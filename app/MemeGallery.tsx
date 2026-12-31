@@ -47,7 +47,7 @@ export default function MemeGallery() {
                     loadMemes(page + 1);
                 }
             },
-            { threshold: 0.1, rootMargin: "100px" }
+            { rootMargin: "0px 0px 800px" }
         );
 
         if (loadMoreRef.current) {
@@ -63,21 +63,21 @@ export default function MemeGallery() {
 
     if (initialLoading) {
         return (
-            <div className="flex justify-center items-center min-h-[200px]">
+            <div className="flex justify-center min-h-screen pt-20">
                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
             </div>
         );
     }
 
     return (
-        <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-6 space-y-4 p-6">
-            {memes.map((item: Meme, index: number) => (
-                <div className="break-inside-avoid mb-4" key={`${item.id}-${index}`}>
-                    <MemeCard meme={item} />
-                </div>
-            ))}
+        <div className="p-6">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                {memes.map((item, index) => (
+                    <MemeCard key={`${item.id}-${index}`} meme={item} />
+                ))}
+            </div>
 
-            <div ref={loadMoreRef} className="col-span-full flex justify-center py-8">
+            <div ref={loadMoreRef} className="flex h-24 items-center justify-center">
                 {loading && (
                     <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
                 )}
